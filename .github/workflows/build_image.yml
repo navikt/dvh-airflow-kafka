@@ -47,7 +47,7 @@ jobs:
           fi
 
       - name: Build and push to Google Artifact Registry
-        uses: nais/docker-build-push@dd7421d5068057a020ca46ead966c26190c516b1 # v0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v0
         id: docker-build-push
         with:
           team: ${{ env.TEAM }}
@@ -59,7 +59,7 @@ jobs:
           docker buildx imagetools create -t "${{ env.IMAGE }}" "${{ steps.docker-build-push.outputs.image }}"
 
       - name: Deploy job to nais
-        uses: nais/deploy/actions/deploy@3944168fd20b7eea3818e97de3810f74b54c78ff # v2
+        uses: nais/deploy/actions/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0 # v2
         env:
           CLUSTER: prod-gcp
           RESOURCE: .nais/image-job-template.yml
