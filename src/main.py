@@ -53,11 +53,17 @@ def load_secrets():
 
 def main() -> None:
     """Main consumer thread"""
-    LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+    if "APP_LOG_LEVEL" in os.environ and "LOG_LEVEL" in os.environ:
+        # Workaround for union overwriting LOG_LEVEL to a number, which breaks logging.basicConfig
+        # Union tasks have to set APP_LOG_LEVEL instead of LOG_LEVEL to avoid this issue.
+        log_level = os.environ["APP_LOG_LEVEL"]
+    else:
+        log_level = os.getenv("APP_LOG_LEVEL", os.getenv("LOG_LEVEL", "INFO"))
+
     logging.basicConfig(
         format='{"msg":"%(message)s", "time":"%(asctime)s", "level":"%(levelname)s"}',
         force=True,
-        level=logging.getLevelName(LOG_LEVEL),
+        level=log_level,
     )
     load_secrets()
 
