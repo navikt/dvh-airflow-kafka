@@ -25,8 +25,12 @@ def write_to_xcom(process_summary: ProcessSummary) -> None:
         target_path = os.environ.get("XCOM_TARGET_PATH", "/airflow/xcom/return.json")
         if not target_path:
             logging.info("Skipping xcom output")
+            return
 
-        with open(target_path, "w") as xcom:
+        target_path = Path(target_path)
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+
+        with target_path.open("w") as xcom:
             xcom.write(
                 json.dumps(dict(
                     event_count=process_summary.event_count,
